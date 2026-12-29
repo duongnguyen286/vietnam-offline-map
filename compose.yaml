@@ -1,0 +1,32 @@
+name: vn-tiles-demo
+services:
+  tiles:
+    image: maptiler/tileserver-gl:v5.8.0
+    pull_policy: never
+    init: true
+    ports:
+      - "127.0.0.1:${MAP_PORT:-8790}:8080"
+    # Read SQLite on Docker's local filesystem, including on Docker Desktop for Windows.
+    entrypoint: ["/bin/sh", "-ec", 'cp -R /assets/. /data/ && exec /usr/src/app/docker-entrypoint.sh "$$@"', "start-tiles"]
+    command: ["--config", "/data/config.json", "--port", "8080", "--no-cors", "--public_url", "http://127.0.0.1:${MAP_PORT:-8790}/"]
+    volumes:
+      - type: bind
+        source: ./server
+        target: /assets
+        read_only: true
+        bind:
+          create_host_path: false
+      - render_data:/data
+    cpus: 2.0
+    mem_limit: 1200m
+    environment:
+      LP_NUM_THREADS: "2"
+      LIBGL_ALWAYS_SOFTWARE: "1"
+    healthcheck:
+      test: ["CMD", "node", "/usr/src/app/src/healthcheck.js"]
+      interval: 5s
+      timeout: 6s
+      retries: 10
+      start_period: 45s
+volumes:
+  render_data: {}

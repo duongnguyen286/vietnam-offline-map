@@ -1,0 +1,12 @@
+@'
+*.tar
+*.zip
+*.mbtiles
+*.pmtiles
+~$*
+server/fonts/
+server/sprites/
+SHA256SUMS.txt
+.vscode/
+.idea/
+'@ | Set-Content -LiteralPath .gitignore -Encoding ascii

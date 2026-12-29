@@ -1,0 +1,32 @@
+{
+  "options": {
+    "paths": {
+      "root": "/data",
+      "styles": "styles",
+      "fonts": "fonts",
+      "sprites": "sprites",
+      "mbtiles": "mbtiles",
+      "pmtiles": "pmtiles"
+    },
+    "maxScaleFactor": 1,
+    "minRendererPoolSizes": [1],
+    "maxRendererPoolSizes": [2],
+    "serveStaticMaps": false,
+    "tileMargin": 32
+  },
+  "data": {
+    "vn": { "mbtiles": "vietnam.mbtiles" },
+    "world": { "pmtiles": "world-z0-6.pmtiles" }
+  },
+  "styles": {
+    "vietnam": {
+      "style": "vietnam.json",
+      "serve_rendered": true,
+      "serve_data": true,
+      "tilejson": {
+        "minzoom": 3, "maxzoom": 19, "center": [109.5, 15.5, 5],
+        "attribution": "© OpenGIS.VN — maps.opengis.vn | © OpenStreetMap contributors (ODbL) | Protomaps | thanglequoc (MIT), HuyChuong (CC BY 4.0) | Wikipedia (CC BY-SA 4.0)"
+      }
+    }
+  }
+}

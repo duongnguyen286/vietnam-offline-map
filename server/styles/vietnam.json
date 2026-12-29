@@ -1,0 +1,4192 @@
+{
+  "version": 8,
+  "name": "Viet Nam",
+  "glyphs": "{fontstack}/{range}.pbf",
+  "sprite": "poi-v2",
+  "sources": {
+    "world": {
+      "type": "vector",
+      "url": "pmtiles://{world}"
+    },
+    "vietnam": {
+      "type": "vector",
+      "url": "mbtiles://{vn}"
+    }
+  },
+  "metadata": {
+    "vnm:style": "default",
+    "vnm:sovereignty": "Biển Đông; Quần đảo Hoàng Sa; Quần đảo Trường Sa",
+    "vnm:islands": "vi.wikipedia.org (CC BY-SA 4.0)",
+    "vnm:note": "Bản đồ tham khảo, không thay thế dữ liệu địa chính chính thức."
+  },
+  "attribution": "© <a href=\"https://maps.opengis.vn\">OpenGIS.VN</a> | © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors (ODbL) | World: <a href=\"https://protomaps.com\">Protomaps</a> | Dữ liệu hành chính: thanglequoc (MIT), HuyChuong (CC BY 4.0) | Đảo: <a href=\"https://vi.wikipedia.org/wiki/Danh_s%C3%A1ch_%C4%91%E1%BA%A3o_Vi%E1%BB%87t_Nam\">Wikipedia</a> (CC BY-SA 4.0)",
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#d9e8f2"
+      }
+    },
+    {
+      "id": "world-earth",
+      "type": "fill",
+      "source": "world",
+      "source-layer": "earth",
+      "paint": {
+        "fill-color": "#f2efe9"
+      },
+      "maxzoom": 7
+    },
+    {
+      "id": "world-landcover",
+      "type": "fill",
+      "source": "world",
+      "source-layer": "landcover",
+      "maxzoom": 7,
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "kind"
+          ],
+          "forest",
+          "#cfe0c3",
+          "wood",
+          "#cfe0c3",
+          "grass",
+          "#d8e8c8",
+          "scrub",
+          "#dce8c8",
+          "sand",
+          "#f0e6c8",
+          "ice",
+          "#ffffff",
+          "rock",
+          "#e6e2da",
+          "wetland",
+          "#cfe0d8",
+          "mangrove",
+          "#c8dfd0",
+          "#e8e8e0"
+        ]
+      }
+    },
+    {
+      "id": "world-landuse",
+      "type": "fill",
+      "source": "world",
+      "source-layer": "landuse",
+      "maxzoom": 7,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "residential",
+            "commercial",
+            "industrial",
+            "park",
+            "agriculture",
+            "cemetery",
+            "hospital",
+            "school"
+          ]
+        ]
+      ],
+      "paint": {
+        "fill-color": [
+          "match",
+          [
+            "get",
+            "kind"
+          ],
+          "residential",
+          "#e8e0d8",
+          "commercial",
+          "#eadfd6",
+          "industrial",
+          "#e4e0dc",
+          "park",
+          "#d8e8c8",
+          "agriculture",
+          "#eae0d0",
+          "cemetery",
+          "#dfe3da",
+          "hospital",
+          "#f0e0e0",
+          "school",
+          "#efe8d8",
+          "#e8e4dc"
+        ],
+        "fill-opacity": 0.55
+      }
+    },
+    {
+      "id": "world-water",
+      "type": "fill",
+      "source": "world",
+      "source-layer": "water",
+      "paint": {
+        "fill-color": "#aad3df"
+      },
+      "maxzoom": 7
+    },
+    {
+      "id": "world-boundary-country",
+      "type": "line",
+      "source": "world",
+      "source-layer": "boundaries",
+      "maxzoom": 7,
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "country"
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#9a9a9a",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          0.4,
+          6,
+          1.2,
+          12,
+          2.0
+        ]
+      }
+    },
+    {
+      "id": "world-boundary-region",
+      "type": "line",
+      "source": "world",
+      "source-layer": "boundaries",
+      "maxzoom": 7,
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "region"
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#b8b8b8",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          2,
+          0.3,
+          6,
+          0.8,
+          12,
+          1.2
+        ],
+        "line-dasharray": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "world-roads",
+      "type": "line",
+      "source": "world",
+      "source-layer": "roads",
+      "minzoom": 4,
+      "maxzoom": 7,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "highway",
+            "major_road",
+            "medium_road"
+          ]
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#ffffff",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          0.5,
+          6,
+          1.2,
+          7,
+          1.8
+        ],
+        "line-opacity": 0.85
+      }
+    },
+    {
+      "id": "world-country-label",
+      "type": "symbol",
+      "source": "world",
+      "source-layer": "places",
+      "minzoom": 1,
+      "maxzoom": 6,
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "country"
+      ],
+      "layout": {
+        "text-field": [
+          "match",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:en"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ],
+          "Afghanistan",
+          "Afghanistan",
+          "Aland Islands",
+          "Quần đảo Åland",
+          "Albania",
+          "Albania",
+          "Algeria",
+          "Algeria",
+          "American Samoa",
+          "Samoa thuộc Mỹ",
+          "Andorra",
+          "Andorra",
+          "Angola",
+          "Angola",
+          "Anguilla",
+          "Anguilla",
+          "Antarctica",
+          "Nam Cực",
+          "Antigua & Barbuda",
+          "Antigua và Barbuda",
+          "Antigua and Barbuda",
+          "Antigua và Barbuda",
+          "Aotearoa New Zealand",
+          "New Zealand",
+          "Argentina",
+          "Argentina",
+          "Armenia",
+          "Armenia",
+          "Aruba",
+          "Aruba",
+          "Ascension Island",
+          "Đảo Ascension",
+          "Australia",
+          "Úc",
+          "Austria",
+          "Áo",
+          "Azerbaijan",
+          "Azerbaijan",
+          "Bahamas",
+          "Bahamas",
+          "Bahrain",
+          "Bahrain",
+          "Bangladesh",
+          "Bangladesh",
+          "Barbados",
+          "Barbados",
+          "Belarus",
+          "Belarus",
+          "Belgium",
+          "Bỉ",
+          "Belize",
+          "Belize",
+          "Benin",
+          "Benin",
+          "Bermuda",
+          "Bermuda",
+          "Bhutan",
+          "Bhutan",
+          "Bolivia",
+          "Bolivia",
+          "Bolivia (Plurinational State of)",
+          "Bolivia",
+          "Bonaire, Sint Eustatius and Saba",
+          "Ca-ri-bê Hà Lan",
+          "Bosnia",
+          "Bosnia và Herzegovina",
+          "Bosnia & Herzegovina",
+          "Bosnia và Herzegovina",
+          "Bosnia and Herzegovina",
+          "Bosnia và Herzegovina",
+          "Botswana",
+          "Botswana",
+          "Bouvet Island",
+          "Đảo Bouvet",
+          "Brazil",
+          "Brazil",
+          "British Indian Ocean Territory",
+          "Lãnh thổ Ấn Độ Dương thuộc Anh",
+          "British Virgin Islands",
+          "Quần đảo Virgin thuộc Anh",
+          "Brunei",
+          "Brunei",
+          "Brunei Darussalam",
+          "Brunei",
+          "Bulgaria",
+          "Bulgaria",
+          "Burkina Faso",
+          "Burkina Faso",
+          "Burundi",
+          "Burundi",
+          "Cabo Verde",
+          "Cape Verde",
+          "Cambodia",
+          "Campuchia",
+          "Cameroon",
+          "Cameroon",
+          "Canada",
+          "Canada",
+          "Canary Islands",
+          "Quần đảo Canary",
+          "Cape Verde",
+          "Cape Verde",
+          "Caribbean Netherlands",
+          "Ca-ri-bê Hà Lan",
+          "Cayman Islands",
+          "Quần đảo Cayman",
+          "Central African Republic",
+          "Cộng hòa Trung Phi",
+          "Ceuta & Melilla",
+          "Ceuta và Melilla",
+          "Ceuta and Melilla",
+          "Ceuta và Melilla",
+          "Chad",
+          "Chad",
+          "Chagos Archipelago",
+          "Quần đảo Chagos",
+          "Chile",
+          "Chile",
+          "China",
+          "Trung Quốc",
+          "Christmas Island",
+          "Đảo Giáng Sinh",
+          "Clipperton Island",
+          "Đảo Clipperton",
+          "Cocos (Keeling) Islands",
+          "Quần đảo Cocos (Keeling)",
+          "Cocos Islands",
+          "Quần đảo Cocos (Keeling)",
+          "Colombia",
+          "Colombia",
+          "Comoros",
+          "Comoros",
+          "Congo",
+          "Congo",
+          "Congo (DRC)",
+          "Cộng hòa Dân chủ Congo",
+          "Congo (Republic)",
+          "Cộng hòa Congo",
+          "Congo - Brazzaville",
+          "Cộng hòa Congo",
+          "Congo - Kinshasa",
+          "Cộng hòa Dân chủ Congo",
+          "Cook Islands",
+          "Quần đảo Cook",
+          "Costa Rica",
+          "Costa Rica",
+          "Cote d'Ivoire",
+          "Bờ Biển Ngà",
+          "Croatia",
+          "Croatia",
+          "Cuba",
+          "Cuba",
+          "Curaçao",
+          "Curaçao",
+          "Cyprus",
+          "Síp",
+          "Czech Republic",
+          "Séc",
+          "Czechia",
+          "Séc",
+          "Côte d'Ivoire",
+          "Bờ Biển Ngà",
+          "Côte d’Ivoire",
+          "Côte d’Ivoire",
+          "Democratic Republic of the Congo",
+          "Cộng hòa Dân chủ Congo",
+          "Denmark",
+          "Đan Mạch",
+          "Diego Garcia",
+          "Diego Garcia",
+          "Djibouti",
+          "Djibouti",
+          "Dominica",
+          "Dominica",
+          "Dominican Republic",
+          "Cộng hòa Dominica",
+          "East Timor",
+          "Đông Timor",
+          "Ecuador",
+          "Ecuador",
+          "Egypt",
+          "Ai Cập",
+          "El Salvador",
+          "El Salvador",
+          "Equatorial Guinea",
+          "Guinea Xích Đạo",
+          "Eritrea",
+          "Eritrea",
+          "Estonia",
+          "Estonia",
+          "Eswatini",
+          "Eswatini",
+          "Ethiopia",
+          "Ethiopia",
+          "European Union",
+          "Liên Minh Châu Âu",
+          "Eurozone",
+          "Khu vực đồng Euro",
+          "Falkland Islands",
+          "Quần đảo Falkland",
+          "Falkland Islands (Islas Malvinas)",
+          "Quần đảo Falkland",
+          "Falkland Islands (Malvinas)",
+          "Quần đảo Falkland",
+          "Faroe Islands",
+          "Quần đảo Faroe",
+          "Federated States of Micronesia",
+          "Micronesia",
+          "Fiji",
+          "Fiji",
+          "Finland",
+          "Phần Lan",
+          "France",
+          "Pháp",
+          "French Guiana",
+          "Guiana thuộc Pháp",
+          "French Polynesia",
+          "Polynesia thuộc Pháp",
+          "French Southern Territories",
+          "Lãnh thổ phía Nam Thuộc Pháp",
+          "French Southern and Antarctic Lands",
+          "Lãnh thổ phía Nam Thuộc Pháp",
+          "Gabon",
+          "Gabon",
+          "Gambia",
+          "Gambia",
+          "Georgia",
+          "Georgia",
+          "Germany",
+          "Đức",
+          "Ghana",
+          "Ghana",
+          "Gibraltar",
+          "Gibraltar",
+          "Great Britain",
+          "Vương quốc Anh",
+          "Greece",
+          "Hy Lạp",
+          "Greenland",
+          "Greenland",
+          "Grenada",
+          "Grenada",
+          "Guadeloupe",
+          "Guadeloupe",
+          "Guam",
+          "Guam",
+          "Guatemala",
+          "Guatemala",
+          "Guernsey",
+          "Guernsey",
+          "Guinea",
+          "Guinea",
+          "Guinea-Bissau",
+          "Guinea-Bissau",
+          "Guyana",
+          "Guyana",
+          "Haiti",
+          "Haiti",
+          "Heard & McDonald Islands",
+          "Quần đảo Heard và McDonald",
+          "Heard Island & McDonald Islands",
+          "Quần đảo Heard và McDonald",
+          "Heard Island and McDonald Islands",
+          "Quần đảo Heard và McDonald",
+          "Heard and McDonald Islands",
+          "Quần đảo Heard và McDonald",
+          "Holy See (Vatican City State)",
+          "Thành Vatican",
+          "Honduras",
+          "Honduras",
+          "Hong Kong",
+          "Đặc khu Hành chính Hồng Kông, Trung Quốc",
+          "Hong Kong SAR China",
+          "Hồng Kông",
+          "Hungary",
+          "Hungary",
+          "Iceland",
+          "Iceland",
+          "India",
+          "Ấn Độ",
+          "Indonesia",
+          "In-đô-nê-xi-a",
+          "Iran",
+          "Iran",
+          "Iran (Islamic Republic of)",
+          "Iran",
+          "Iraq",
+          "Iraq",
+          "Ireland",
+          "Ireland",
+          "Islamic Republic of Iran",
+          "Iran",
+          "Isle of Man",
+          "Đảo Man",
+          "Israel",
+          "Israel",
+          "Italy",
+          "Italy",
+          "Ivory Coast",
+          "Bờ Biển Ngà",
+          "Jamaica",
+          "Jamaica",
+          "Japan",
+          "Nhật Bản",
+          "Jersey",
+          "Jersey",
+          "Jordan",
+          "Jordan",
+          "Kazakhstan",
+          "Kazakhstan",
+          "Kenya",
+          "Kenya",
+          "Kiribati",
+          "Kiribati",
+          "Korea, Republic of",
+          "Hàn Quốc",
+          "Kosovo",
+          "Kosovo",
+          "Kuwait",
+          "Kuwait",
+          "Kyrgyzstan",
+          "Kyrgyzstan",
+          "Lao People's Democratic Republic",
+          "Lào",
+          "Laos",
+          "Lào",
+          "Latvia",
+          "Latvia",
+          "Lebanon",
+          "Li-băng",
+          "Lesotho",
+          "Lesotho",
+          "Liberia",
+          "Liberia",
+          "Libya",
+          "Libya",
+          "Liechtenstein",
+          "Liechtenstein",
+          "Lithuania",
+          "Litva",
+          "Luxembourg",
+          "Luxembourg",
+          "Macao",
+          "Đặc khu Hành chính Macao, Trung Quốc",
+          "Macao SAR China",
+          "Ma Cao",
+          "Macau",
+          "Ma Cao",
+          "Madagascar",
+          "Madagascar",
+          "Malawi",
+          "Malawi",
+          "Malaysia",
+          "Ma-lai-xi-a",
+          "Maldives",
+          "Maldives",
+          "Mali",
+          "Mali",
+          "Malta",
+          "Malta",
+          "Marshall Islands",
+          "Quần đảo Marshall",
+          "Martinique",
+          "Martinique",
+          "Mauritania",
+          "Mauritania",
+          "Mauritius",
+          "Mauritius",
+          "Mayotte",
+          "Mayotte",
+          "Mexico",
+          "Mexico",
+          "Micronesia",
+          "Micronesia",
+          "Micronesia (Federated States of)",
+          "Micronesia",
+          "Micronesia, Federated States of",
+          "Micronesia",
+          "Moldova",
+          "Moldova",
+          "Moldova, Republic of",
+          "Moldova",
+          "Monaco",
+          "Monaco",
+          "Mongolia",
+          "Mông Cổ",
+          "Montenegro",
+          "Montenegro",
+          "Montserrat",
+          "Montserrat",
+          "Morocco",
+          "Ma-rốc",
+          "Mozambique",
+          "Mozambique",
+          "Myanmar",
+          "Mi-an-ma",
+          "Myanmar (Burma)",
+          "Mi-an-ma",
+          "Namibia",
+          "Namibia",
+          "Naoero",
+          "Nauru",
+          "Nauru",
+          "Nauru",
+          "Nepal",
+          "Nepal",
+          "Netherlands",
+          "Hà Lan",
+          "Netherlands (Kingdom of the)",
+          "Hà Lan",
+          "New Caledonia",
+          "New Caledonia",
+          "New Zealand",
+          "New Zealand",
+          "Nicaragua",
+          "Nicaragua",
+          "Niger",
+          "Niger",
+          "Nigeria",
+          "Nigeria",
+          "Niue",
+          "Niue",
+          "Norfolk Island",
+          "Đảo Norfolk",
+          "North Korea",
+          "Triều Tiên",
+          "North Macedonia",
+          "Bắc Macedonia",
+          "Northern Mariana Islands",
+          "Quần đảo Bắc Mariana",
+          "Norway",
+          "Na Uy",
+          "Oman",
+          "Oman",
+          "Outlying Oceania",
+          "Vùng xa xôi thuộc Châu Đại Dương",
+          "Pakistan",
+          "Pakistan",
+          "Palau",
+          "Palau",
+          "Palestine",
+          "Lãnh thổ Palestine",
+          "Palestinian Territories",
+          "Palestine",
+          "Panama",
+          "Panama",
+          "Papua New Guinea",
+          "Papua New Guinea",
+          "Paraguay",
+          "Paraguay",
+          "People's Republic of China",
+          "Trung Quốc",
+          "Peru",
+          "Peru",
+          "Philippines",
+          "Phi-líp-pin",
+          "Pitcairn",
+          "Quần đảo Pitcairn",
+          "Pitcairn Islands",
+          "Quần đảo Pitcairn",
+          "Poland",
+          "Ba Lan",
+          "Portugal",
+          "Bồ Đào Nha",
+          "Pseudo-Accents",
+          "Pseudo-Accents",
+          "Pseudo-Bidi",
+          "Pseudo-Bidi",
+          "Puerto Rico",
+          "Puerto Rico",
+          "Qatar",
+          "Qatar",
+          "Republic of Korea",
+          "Hàn Quốc",
+          "Republic of The Gambia",
+          "Gambia",
+          "Republic of the Congo",
+          "Cộng hòa Congo",
+          "Reunion",
+          "Réunion",
+          "Romania",
+          "Romania",
+          "Russia",
+          "Nga",
+          "Russian Federation",
+          "Nga",
+          "Rwanda",
+          "Rwanda",
+          "Réunion",
+          "Réunion",
+          "Saint Barthélemy",
+          "St. Barthélemy",
+          "Saint Helena",
+          "St. Helena",
+          "Saint Helena, Ascension & Tristan da Cunha",
+          "St. Helena",
+          "Saint Helena, Ascension and Tristan da Cunha",
+          "St. Helena",
+          "Saint Kitts & Nevis",
+          "St. Kitts và Nevis",
+          "Saint Kitts and Nevis",
+          "St. Kitts và Nevis",
+          "Saint Lucia",
+          "St. Lucia",
+          "Saint Martin",
+          "St. Martin",
+          "Saint Martin (French part)",
+          "Saint-Martin",
+          "Saint Pierre & Miquelon",
+          "Saint Pierre và Miquelon",
+          "Saint Pierre and Miquelon",
+          "Saint Pierre và Miquelon",
+          "Saint Vincent & Grenadines",
+          "St. Vincent và Grenadines",
+          "Saint Vincent and Grenadines",
+          "St. Vincent và Grenadines",
+          "Saint Vincent and the Grenadines",
+          "St. Vincent và Grenadines",
+          "Samoa",
+          "Samoa",
+          "San Marino",
+          "San Marino",
+          "Sao Tome and Principe",
+          "São Tomé và Príncipe",
+          "Sark",
+          "Sark",
+          "Saudi Arabia",
+          "Ả Rập Xê-út",
+          "Senegal",
+          "Senegal",
+          "Serbia",
+          "Serbia",
+          "Seychelles",
+          "Seychelles",
+          "Sierra Leone",
+          "Sierra Leone",
+          "Singapore",
+          "Xin-ga-po",
+          "Sint Maarten",
+          "Sint Maarten",
+          "Sint Maarten (Dutch part)",
+          "Sint Maarten",
+          "Slovakia",
+          "Slovakia",
+          "Slovenia",
+          "Slovenia",
+          "Solomon Islands",
+          "Quần đảo Solomon",
+          "Somalia",
+          "Somalia",
+          "South Africa",
+          "Nam Phi",
+          "South Georgia & South Sandwich Islands",
+          "Nam Georgia & Quần đảo Nam Sandwich",
+          "South Georgia and South Sandwich Islands",
+          "Nam Georgia & Quần đảo Nam Sandwich",
+          "South Georgia and the South Sandwich Islands",
+          "Nam Georgia & Quần đảo Nam Sandwich",
+          "South Korea",
+          "Hàn Quốc",
+          "South Sudan",
+          "Nam Sudan",
+          "Spain",
+          "Tây Ban Nha",
+          "Sri Lanka",
+          "Sri Lanka",
+          "St. Barthélemy",
+          "St. Barthélemy",
+          "St. Helena",
+          "St. Helena",
+          "St. Helena, Ascension & Tristan da Cunha",
+          "St. Helena",
+          "St. Helena, Ascension and Tristan da Cunha",
+          "St. Helena",
+          "St. Kitts & Nevis",
+          "St. Kitts và Nevis",
+          "St. Kitts and Nevis",
+          "St. Kitts và Nevis",
+          "St. Lucia",
+          "St. Lucia",
+          "St. Martin",
+          "Saint-Martin",
+          "St. Pierre & Miquelon",
+          "Saint Pierre và Miquelon",
+          "St. Pierre and Miquelon",
+          "Saint Pierre và Miquelon",
+          "St. Vincent & Grenadines",
+          "St. Vincent và Grenadines",
+          "St. Vincent and Grenadines",
+          "St. Vincent và Grenadines",
+          "State of Palestine",
+          "Palestine",
+          "Sudan",
+          "Sudan",
+          "Suriname",
+          "Suriname",
+          "Svalbard & Jan Mayen",
+          "Svalbard và Jan Mayen",
+          "Svalbard and Jan Mayen",
+          "Svalbard và Jan Mayen",
+          "Swaziland",
+          "Eswatini",
+          "Sweden",
+          "Thụy Điển",
+          "Switzerland",
+          "Thụy Sĩ",
+          "Syria",
+          "Syria",
+          "Syrian Arab Republic",
+          "Syria",
+          "São Tomé & Príncipe",
+          "São Tomé và Príncipe",
+          "São Tomé and Príncipe",
+          "São Tomé và Príncipe",
+          "Sāmoa",
+          "Samoa",
+          "Taiwan",
+          "Đài Loan",
+          "Taiwan, Province of China",
+          "Đài Loan",
+          "Tajikistan",
+          "Tajikistan",
+          "Tanzania",
+          "Tanzania",
+          "Tanzania, United Republic of",
+          "Tanzania",
+          "Thailand",
+          "Thái Lan",
+          "The Gambia",
+          "Gambia",
+          "The Netherlands",
+          "Hà Lan",
+          "The Republic of North Macedonia",
+          "Bắc Macedonia",
+          "Timor-Leste",
+          "Timor-Leste",
+          "Togo",
+          "Togo",
+          "Tokelau",
+          "Tokelau",
+          "Tonga",
+          "Tonga",
+          "Trinidad & Tobago",
+          "Trinidad và Tobago",
+          "Trinidad and Tobago",
+          "Trinidad và Tobago",
+          "Tristan da Cunha",
+          "Tristan da Cunha",
+          "Tunisia",
+          "Tunisia",
+          "Turkey",
+          "Thổ Nhĩ Kỳ",
+          "Turkmenistan",
+          "Turkmenistan",
+          "Turks & Caicos Islands",
+          "Quần đảo Turks và Caicos",
+          "Turks and Caicos Islands",
+          "Quần đảo Turks và Caicos",
+          "Tuvalu",
+          "Tuvalu",
+          "Türkiye",
+          "Thổ Nhĩ Kỳ",
+          "U.S.",
+          "Hoa Kỳ",
+          "U.S. Outlying Islands",
+          "Các tiểu đảo xa của Hoa Kỳ",
+          "U.S. Virgin Islands",
+          "Quần đảo Virgin thuộc Hoa Kỳ",
+          "U.S.A.",
+          "Hoa Kỳ",
+          "UAE",
+          "Các Tiểu Vương quốc Ả Rập",
+          "UK",
+          "Vương quốc Anh",
+          "UN",
+          "Liên hợp quốc",
+          "US",
+          "Hoa Kỳ",
+          "USA",
+          "Hoa Kỳ",
+          "Uganda",
+          "Uganda",
+          "Ukraine",
+          "Ukraina",
+          "United Arab Emirates",
+          "Các Tiểu Vương quốc Ả Rập",
+          "United Kingdom",
+          "Vương quốc Anh",
+          "United Nations",
+          "Liên hợp quốc",
+          "United Republic of Tanzania",
+          "Tanzania",
+          "United States",
+          "Hoa Kỳ",
+          "United States Minor Outlying Islands",
+          "Các tiểu đảo xa của Hoa Kỳ",
+          "United States of America",
+          "Hoa Kỳ",
+          "Unknown Region",
+          "Vùng không xác định",
+          "Uruguay",
+          "Uruguay",
+          "Uzbekistan",
+          "Uzbekistan",
+          "Vanuatu",
+          "Vanuatu",
+          "Vatican City",
+          "Thành Vatican",
+          "Venezuela",
+          "Venezuela",
+          "Venezuela (Bolivarian Republic of)",
+          "Venezuela",
+          "Viet Nam",
+          "Việt Nam",
+          "Vietnam",
+          "Việt Nam",
+          "Virgin Islands, British",
+          "Quần đảo Virgin thuộc Anh",
+          "Virgin Islands, U.S.",
+          "Quần đảo Virgin thuộc Hoa Kỳ",
+          "Wallis & Futuna",
+          "Wallis và Futuna",
+          "Wallis and Futuna",
+          "Wallis và Futuna",
+          "Western Sahara",
+          "Tây Sahara",
+          "Yemen",
+          "Yemen",
+          "Zambia",
+          "Zambia",
+          "Zimbabwe",
+          "Zimbabwe",
+          "Åland Islands",
+          "Quần đảo Åland",
+          [
+            "coalesce",
+            [
+              "get",
+              "name:vi"
+            ],
+            [
+              "get",
+              "name"
+            ]
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          1,
+          10,
+          4,
+          13,
+          6,
+          16
+        ],
+        "text-max-width": 8,
+        "text-letter-spacing": 0.05,
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#333333",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.2
+      }
+    },
+    {
+      "id": "world-state-label",
+      "type": "symbol",
+      "source": "world",
+      "source-layer": "places",
+      "minzoom": 3,
+      "maxzoom": 6,
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "state"
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:vi"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          9,
+          6,
+          11
+        ],
+        "text-max-width": 7
+      },
+      "paint": {
+        "text-color": "#666666",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.0
+      }
+    },
+    {
+      "id": "world-city-label",
+      "type": "symbol",
+      "source": "world",
+      "source-layer": "places",
+      "minzoom": 4,
+      "maxzoom": 6,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "city",
+            "town"
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:vi"
+          ],
+          [
+            "get",
+            "name"
+          ]
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          4,
+          9,
+          6,
+          11
+        ],
+        "text-max-width": 7
+      },
+      "paint": {
+        "text-color": "#444444",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.0
+      }
+    },
+    {
+      "id": "vietnam-land",
+      "type": "fill",
+      "source": "vietnam",
+      "source-layer": "land",
+      "minzoom": 7,
+      "paint": {
+        "fill-color": "#f2efe9"
+      }
+    },
+    {
+      "id": "landuse-residential",
+      "type": "fill",
+      "source": "vietnam",
+      "source-layer": "landuse",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Polygon"
+        ],
+        [
+          "in",
+          "class",
+          "residential",
+          "suburb",
+          "neighbourhood"
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(47, 13%, 86%)",
+        "fill-opacity": 0.7
+      },
+      "minzoom": 9
+    },
+    {
+      "id": "landcover_grass",
+      "type": "fill",
+      "source": "vietnam",
+      "source-layer": "landcover",
+      "filter": [
+        "==",
+        "class",
+        "grass"
+      ],
+      "paint": {
+        "fill-color": "hsl(82, 46%, 72%)",
+        "fill-opacity": 0.45
+      },
+      "minzoom": 7
+    },
+    {
+      "id": "landcover_wood",
+      "type": "fill",
+      "source": "vietnam",
+      "source-layer": "landcover",
+      "filter": [
+        "==",
+        "class",
+        "wood"
+      ],
+      "paint": {
+        "fill-color": "hsl(82, 46%, 72%)",
+        "fill-opacity": {
+          "base": 1,
+          "stops": [
+            [
+              8,
+              0.6
+            ],
+            [
+              22,
+              1
+            ]
+          ]
+        }
+      },
+      "minzoom": 7
+    },
+    {
+      "id": "water",
+      "type": "fill",
+      "source": "vietnam",
+      "source-layer": "water",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Polygon"
+        ],
+        [
+          "!=",
+          "intermittent",
+          1
+        ],
+        [
+          "!=",
+          "brunnel",
+          "tunnel"
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(205, 56%, 73%)"
+      },
+      "minzoom": 6
+    },
+    {
+      "id": "water_intermittent",
+      "type": "fill",
+      "source": "vietnam",
+      "source-layer": "water",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Polygon"
+        ],
+        [
+          "==",
+          "intermittent",
+          1
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "hsl(205, 56%, 73%)",
+        "fill-opacity": 0.7
+      },
+      "minzoom": 6
+    },
+    {
+      "id": "landcover_sand",
+      "type": "fill",
+      "metadata": {},
+      "source": "vietnam",
+      "source-layer": "landcover",
+      "filter": [
+        "all",
+        [
+          "in",
+          "class",
+          "sand"
+        ]
+      ],
+      "paint": {
+        "fill-antialias": false,
+        "fill-color": "rgba(232, 214, 38, 1)",
+        "fill-opacity": 0.3
+      },
+      "minzoom": 7
+    },
+    {
+      "id": "landuse",
+      "type": "fill",
+      "source": "vietnam",
+      "source-layer": "landuse",
+      "filter": [
+        "==",
+        "class",
+        "agriculture"
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "#eae0d0"
+      },
+      "minzoom": 9
+    },
+    {
+      "id": "landuse_overlay_national_park",
+      "type": "fill",
+      "source": "vietnam",
+      "source-layer": "landcover",
+      "filter": [
+        "==",
+        "class",
+        "national_park"
+      ],
+      "paint": {
+        "fill-color": "#E1EBB0",
+        "fill-opacity": {
+          "base": 1,
+          "stops": [
+            [
+              5,
+              0
+            ],
+            [
+              9,
+              0.75
+            ]
+          ]
+        }
+      },
+      "minzoom": 7
+    },
+    {
+      "id": "waterway-tunnel",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "waterway",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "brunnel",
+          "tunnel"
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(205, 56%, 73%)",
+        "line-dasharray": [
+          3,
+          3
+        ],
+        "line-gap-width": {
+          "stops": [
+            [
+              12,
+              0
+            ],
+            [
+              20,
+              6
+            ]
+          ]
+        },
+        "line-opacity": 1,
+        "line-width": {
+          "base": 1.4,
+          "stops": [
+            [
+              8,
+              1
+            ],
+            [
+              20,
+              2
+            ]
+          ]
+        }
+      },
+      "minzoom": 8
+    },
+    {
+      "id": "waterway",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "waterway",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "!in",
+          "brunnel",
+          "tunnel",
+          "bridge"
+        ],
+        [
+          "!=",
+          "intermittent",
+          1
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(205, 56%, 73%)",
+        "line-opacity": 1,
+        "line-width": {
+          "base": 1.4,
+          "stops": [
+            [
+              8,
+              1
+            ],
+            [
+              20,
+              8
+            ]
+          ]
+        }
+      },
+      "minzoom": 8
+    },
+    {
+      "id": "waterway_intermittent",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "waterway",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "!in",
+          "brunnel",
+          "tunnel",
+          "bridge"
+        ],
+        [
+          "==",
+          "intermittent",
+          1
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(205, 56%, 73%)",
+        "line-dasharray": [
+          2,
+          1
+        ],
+        "line-opacity": 1,
+        "line-width": {
+          "base": 1.4,
+          "stops": [
+            [
+              8,
+              1
+            ],
+            [
+              20,
+              8
+            ]
+          ]
+        }
+      },
+      "minzoom": 8
+    },
+    {
+      "id": "tunnel_railway_transit",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "minzoom": 6,
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "brunnel",
+          "tunnel"
+        ],
+        [
+          "==",
+          "class",
+          "transit"
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "miter"
+      },
+      "paint": {
+        "line-color": "hsl(34, 12%, 66%)",
+        "line-dasharray": [
+          3,
+          3
+        ],
+        "line-opacity": {
+          "base": 1,
+          "stops": [
+            [
+              11,
+              0
+            ],
+            [
+              16,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "building",
+      "type": "fill",
+      "source": "vietnam",
+      "source-layer": "building",
+      "paint": {
+        "fill-antialias": true,
+        "fill-color": "rgba(222, 211, 190, 1)",
+        "fill-opacity": {
+          "base": 1,
+          "stops": [
+            [
+              13,
+              0
+            ],
+            [
+              15,
+              1
+            ]
+          ]
+        },
+        "fill-outline-color": {
+          "stops": [
+            [
+              15,
+              "rgba(212, 177, 146, 0)"
+            ],
+            [
+              16,
+              "rgba(212, 177, 146, 0.5)"
+            ]
+          ]
+        }
+      },
+      "minzoom": 13
+    },
+    {
+      "id": "road_area_pier",
+      "type": "fill",
+      "metadata": {},
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Polygon"
+        ],
+        [
+          "==",
+          "class",
+          "pier"
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-antialias": true,
+        "fill-color": "hsl(47, 26%, 88%)"
+      },
+      "minzoom": 12
+    },
+    {
+      "id": "road_pier",
+      "type": "line",
+      "metadata": {},
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "in",
+          "class",
+          "pier"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "hsl(47, 26%, 88%)",
+        "line-width": {
+          "base": 1.2,
+          "stops": [
+            [
+              15,
+              1
+            ],
+            [
+              17,
+              4
+            ]
+          ]
+        }
+      },
+      "minzoom": 12
+    },
+    {
+      "id": "road_bridge_area",
+      "type": "fill",
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Polygon"
+        ],
+        [
+          "in",
+          "brunnel",
+          "bridge"
+        ]
+      ],
+      "layout": {},
+      "paint": {
+        "fill-color": "hsl(47, 26%, 88%)",
+        "fill-opacity": 0.5
+      },
+      "minzoom": 12
+    },
+    {
+      "id": "road_path",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "in",
+          "class",
+          "path",
+          "track"
+        ]
+      ],
+      "layout": {
+        "line-cap": "square",
+        "line-join": "bevel"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 97%)",
+        "line-dasharray": [
+          1,
+          1
+        ],
+        "line-width": {
+          "base": 1.55,
+          "stops": [
+            [
+              4,
+              0.25
+            ],
+            [
+              20,
+              10
+            ]
+          ]
+        }
+      },
+      "minzoom": 13
+    },
+    {
+      "id": "road_minor",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "minzoom": 13,
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "in",
+          "class",
+          "minor",
+          "service"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 97%)",
+        "line-width": {
+          "base": 1.55,
+          "stops": [
+            [
+              4,
+              0.25
+            ],
+            [
+              20,
+              30
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "tunnel_minor",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "brunnel",
+          "tunnel"
+        ],
+        [
+          "==",
+          "class",
+          "minor"
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "miter"
+      },
+      "paint": {
+        "line-color": "#efefef",
+        "line-dasharray": [
+          0.36,
+          0.18
+        ],
+        "line-width": {
+          "base": 1.55,
+          "stops": [
+            [
+              4,
+              0.25
+            ],
+            [
+              20,
+              30
+            ]
+          ]
+        }
+      },
+      "minzoom": 13
+    },
+    {
+      "id": "tunnel_major",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "brunnel",
+          "tunnel"
+        ],
+        [
+          "in",
+          "class",
+          "primary",
+          "secondary",
+          "tertiary",
+          "trunk"
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "miter"
+      },
+      "paint": {
+        "line-color": "#fff",
+        "line-dasharray": [
+          0.28,
+          0.14
+        ],
+        "line-width": {
+          "base": 1.4,
+          "stops": [
+            [
+              6,
+              0.5
+            ],
+            [
+              20,
+              30
+            ]
+          ]
+        }
+      },
+      "minzoom": 13
+    },
+    {
+      "id": "aeroway-area",
+      "type": "fill",
+      "metadata": {
+        "mapbox:group": "1444849345966.4436"
+      },
+      "source": "vietnam",
+      "source-layer": "aeroway",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Polygon"
+        ],
+        [
+          "in",
+          "class",
+          "runway",
+          "taxiway"
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "rgba(255, 255, 255, 1)",
+        "fill-opacity": {
+          "base": 1,
+          "stops": [
+            [
+              13,
+              0
+            ],
+            [
+              14,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "aeroway-taxiway",
+      "type": "line",
+      "metadata": {
+        "mapbox:group": "1444849345966.4436"
+      },
+      "source": "vietnam",
+      "source-layer": "aeroway",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        [
+          "in",
+          "class",
+          "taxiway"
+        ],
+        [
+          "==",
+          "$type",
+          "LineString"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "rgba(255, 255, 255, 1)",
+        "line-opacity": 1,
+        "line-width": {
+          "base": 1.5,
+          "stops": [
+            [
+              12,
+              1
+            ],
+            [
+              17,
+              10
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "aeroway-runway",
+      "type": "line",
+      "metadata": {
+        "mapbox:group": "1444849345966.4436"
+      },
+      "source": "vietnam",
+      "source-layer": "aeroway",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        [
+          "in",
+          "class",
+          "runway"
+        ],
+        [
+          "==",
+          "$type",
+          "LineString"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "rgba(255, 255, 255, 1)",
+        "line-opacity": 1,
+        "line-width": {
+          "base": 1.5,
+          "stops": [
+            [
+              11,
+              4
+            ],
+            [
+              17,
+              50
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "road_trunk_primary",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "in",
+          "class",
+          "trunk",
+          "primary"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fff",
+        "line-width": {
+          "base": 1.4,
+          "stops": [
+            [
+              6,
+              0.5
+            ],
+            [
+              20,
+              30
+            ]
+          ]
+        }
+      },
+      "minzoom": 6
+    },
+    {
+      "id": "road_secondary_tertiary",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "in",
+          "class",
+          "secondary",
+          "tertiary"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fff",
+        "line-width": {
+          "base": 1.4,
+          "stops": [
+            [
+              6,
+              0.5
+            ],
+            [
+              20,
+              20
+            ]
+          ]
+        }
+      },
+      "minzoom": 6
+    },
+    {
+      "id": "road_major_motorway",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "class",
+          "motorway"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 100%)",
+        "line-offset": 0,
+        "line-width": {
+          "base": 1.4,
+          "stops": [
+            [
+              8,
+              1
+            ],
+            [
+              16,
+              10
+            ]
+          ]
+        }
+      },
+      "minzoom": 6
+    },
+    {
+      "id": "railway-transit",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "class",
+          "transit"
+        ],
+        [
+          "!=",
+          "brunnel",
+          "tunnel"
+        ]
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(34, 12%, 66%)",
+        "line-opacity": {
+          "base": 1,
+          "stops": [
+            [
+              11,
+              0
+            ],
+            [
+              16,
+              1
+            ]
+          ]
+        }
+      },
+      "minzoom": 9
+    },
+    {
+      "id": "railway",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "filter": [
+        "==",
+        "class",
+        "rail"
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(34, 12%, 66%)",
+        "line-opacity": {
+          "base": 1,
+          "stops": [
+            [
+              11,
+              0
+            ],
+            [
+              16,
+              1
+            ]
+          ]
+        }
+      },
+      "minzoom": 9
+    },
+    {
+      "id": "waterway-bridge-case",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "waterway",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "brunnel",
+          "bridge"
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "miter"
+      },
+      "paint": {
+        "line-color": "#bbbbbb",
+        "line-gap-width": {
+          "base": 1.55,
+          "stops": [
+            [
+              4,
+              0.25
+            ],
+            [
+              20,
+              30
+            ]
+          ]
+        },
+        "line-width": {
+          "base": 1.6,
+          "stops": [
+            [
+              12,
+              0.5
+            ],
+            [
+              20,
+              10
+            ]
+          ]
+        }
+      },
+      "minzoom": 8
+    },
+    {
+      "id": "waterway-bridge",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "waterway",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "brunnel",
+          "bridge"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "hsl(205, 56%, 73%)",
+        "line-width": {
+          "base": 1.55,
+          "stops": [
+            [
+              4,
+              0.25
+            ],
+            [
+              20,
+              30
+            ]
+          ]
+        }
+      },
+      "minzoom": 8
+    },
+    {
+      "id": "bridge_minor case",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "brunnel",
+          "bridge"
+        ],
+        [
+          "==",
+          "class",
+          "minor"
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "miter"
+      },
+      "paint": {
+        "line-color": "#dedede",
+        "line-gap-width": {
+          "base": 1.55,
+          "stops": [
+            [
+              4,
+              0.25
+            ],
+            [
+              20,
+              30
+            ]
+          ]
+        },
+        "line-width": {
+          "base": 1.6,
+          "stops": [
+            [
+              12,
+              0.5
+            ],
+            [
+              20,
+              10
+            ]
+          ]
+        }
+      },
+      "minzoom": 6
+    },
+    {
+      "id": "bridge_major case",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "brunnel",
+          "bridge"
+        ],
+        [
+          "in",
+          "class",
+          "primary",
+          "secondary",
+          "tertiary",
+          "trunk"
+        ]
+      ],
+      "layout": {
+        "line-cap": "butt",
+        "line-join": "miter"
+      },
+      "paint": {
+        "line-color": "#dedede",
+        "line-gap-width": {
+          "base": 1.55,
+          "stops": [
+            [
+              4,
+              0.25
+            ],
+            [
+              20,
+              30
+            ]
+          ]
+        },
+        "line-width": {
+          "base": 1.6,
+          "stops": [
+            [
+              12,
+              0.5
+            ],
+            [
+              20,
+              10
+            ]
+          ]
+        }
+      },
+      "minzoom": 6
+    },
+    {
+      "id": "bridge_minor",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "brunnel",
+          "bridge"
+        ],
+        [
+          "==",
+          "class",
+          "minor"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#efefef",
+        "line-width": {
+          "base": 1.55,
+          "stops": [
+            [
+              4,
+              0.25
+            ],
+            [
+              20,
+              30
+            ]
+          ]
+        }
+      },
+      "minzoom": 13
+    },
+    {
+      "id": "bridge_major",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "transportation",
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "LineString"
+        ],
+        [
+          "==",
+          "brunnel",
+          "bridge"
+        ],
+        [
+          "in",
+          "class",
+          "primary",
+          "secondary",
+          "tertiary",
+          "trunk"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#fff",
+        "line-width": {
+          "base": 1.4,
+          "stops": [
+            [
+              6,
+              0.5
+            ],
+            [
+              20,
+              30
+            ]
+          ]
+        }
+      },
+      "minzoom": 13
+    },
+    {
+      "id": "admin_sub",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "boundary",
+      "filter": [
+        "in",
+        "admin_level",
+        4,
+        6,
+        8
+      ],
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsla(0, 0%, 60%, 0.5)",
+        "line-dasharray": [
+          2,
+          1
+        ]
+      },
+      "minzoom": 6
+    },
+    {
+      "id": "admin_country_z5-",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "boundary",
+      "minzoom": 6,
+      "filter": [
+        "all",
+        [
+          "<=",
+          "admin_level",
+          2
+        ],
+        [
+          "==",
+          "$type",
+          "LineString"
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round",
+        "visibility": "visible"
+      },
+      "paint": {
+        "line-color": "hsl(0, 0%, 60%)",
+        "line-width": {
+          "base": 1.3,
+          "stops": [
+            [
+              3,
+              0.5
+            ],
+            [
+              22,
+              15
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "ferry-line",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "ferry",
+      "minzoom": 5,
+      "maxzoom": 24,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#4f93b8",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.7,
+          8,
+          1.0,
+          12,
+          1.4,
+          16,
+          1.8,
+          20,
+          2.2
+        ],
+        "line-opacity": 0.7,
+        "line-dasharray": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "id": "landuse_overlay_protected",
+      "type": "fill",
+      "source": "vietnam",
+      "source-layer": "landcover",
+      "minzoom": 7,
+      "maxzoom": 24,
+      "filter": [
+        "==",
+        "class",
+        "protected_area"
+      ],
+      "paint": {
+        "fill-color": "#cfe3bd",
+        "fill-opacity": 0.45
+      }
+    },
+    {
+      "id": "admin-province-fill",
+      "type": "fill",
+      "source": "vietnam",
+      "source-layer": "admin_province",
+      "minzoom": 5,
+      "maxzoom": 9,
+      "paint": {
+        "fill-color": "#8a6d3b",
+        "fill-opacity": 0.05
+      }
+    },
+    {
+      "id": "admin-commune-fill",
+      "type": "fill",
+      "source": "vietnam",
+      "source-layer": "admin_commune",
+      "minzoom": 10,
+      "maxzoom": 14,
+      "paint": {
+        "fill-color": "#8a6d3b",
+        "fill-opacity": 0.03
+      }
+    },
+    {
+      "id": "admin-province-line",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "admin_province",
+      "minzoom": 5,
+      "maxzoom": 12,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#8a6d3b",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          0.5,
+          8,
+          1.0,
+          12,
+          1.8
+        ],
+        "line-opacity": 0.65,
+        "line-dasharray": [
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "id": "admin-commune-line",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "admin_commune",
+      "minzoom": 8,
+      "maxzoom": 24,
+      "filter": [
+        "!",
+        [
+          "in",
+          [
+            "get",
+            "code"
+          ],
+          [
+            "literal",
+            [
+              "20333",
+              "22736"
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#b8a88a",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.3,
+          12,
+          0.8,
+          16,
+          1.4,
+          18,
+          1.8,
+          20,
+          2.0
+        ],
+        "line-opacity": 0.55
+      }
+    },
+    {
+      "id": "archipelago-line",
+      "type": "line",
+      "source": "vietnam",
+      "source-layer": "archipelago",
+      "minzoom": 3,
+      "maxzoom": 24,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#8a6d3b",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          0.7,
+          6,
+          0.9,
+          10,
+          1.2,
+          14,
+          1.6,
+          20,
+          2.0
+        ],
+        "line-opacity": 0.85
+      }
+    },
+    {
+      "id": "watermark",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "watermark",
+      "minzoom": 0,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": "opengis.vn",
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          0,
+          9,
+          12,
+          10,
+          20,
+          11
+        ],
+        "text-letter-spacing": 0.04,
+        "text-allow-overlap": true,
+        "text-ignore-placement": true,
+        "text-padding": 0,
+        "symbol-placement": "point",
+        "text-rotation-alignment": "viewport",
+        "text-pitch-alignment": "viewport"
+      },
+      "paint": {
+        "text-color": "rgba(0,0,0,0.30)",
+        "text-halo-color": "rgba(255,255,255,0.55)",
+        "text-halo-width": 0.8,
+        "text-opacity": 0.55
+      }
+    },
+    {
+      "id": "vietnam-country-label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "place",
+      "minzoom": 6,
+      "maxzoom": 9,
+      "filter": [
+        "==",
+        [
+          "get",
+          "class"
+        ],
+        "country"
+      ],
+      "layout": {
+        "text-field": "{name}",
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          14,
+          8,
+          17
+        ],
+        "text-max-width": 8,
+        "text-letter-spacing": 0.08,
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#1a1a1a",
+        "text-halo-color": "#ffffff",
+        "text-halo-width": 1.6
+      }
+    },
+    {
+      "id": "housenumber",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "housenumber",
+      "minzoom": 17,
+      "filter": [
+        "==",
+        "$type",
+        "Point"
+      ],
+      "layout": {
+        "text-field": "{housenumber}",
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": 10
+      },
+      "paint": {
+        "text-color": "rgba(212, 177, 146, 1)"
+      }
+    },
+    {
+      "id": "poi_label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "poi",
+      "minzoom": 14,
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "==",
+          "rank",
+          1
+        ]
+      ],
+      "layout": {
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.5,
+          18,
+          0.75,
+          20,
+          0.85
+        ],
+        "text-anchor": "top",
+        "text-field": "{name}",
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-max-width": 8,
+        "text-offset": [
+          0,
+          1.1
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          10,
+          18,
+          12,
+          20,
+          12.5
+        ],
+        "visibility": "visible",
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "hospital",
+          "hospital",
+          "pharmacy",
+          "pharmacy",
+          "school",
+          "school",
+          "college",
+          "school",
+          "university",
+          "school",
+          "shop",
+          "shop",
+          "mall",
+          "shop",
+          "restaurant",
+          "restaurant",
+          "fast_food",
+          "restaurant",
+          "cafe",
+          "cafe",
+          "bar",
+          "bar",
+          "pub",
+          "bar",
+          "food_and_drink",
+          "restaurant",
+          "attraction",
+          "attraction",
+          "museum",
+          "museum",
+          "monument",
+          "attraction",
+          "mountain",
+          "attraction",
+          "place_of_worship",
+          "worship",
+          "bank",
+          "bank",
+          "atm",
+          "bank",
+          "townhall",
+          "townhall",
+          "airport",
+          "airport",
+          "airfield",
+          "airport",
+          "park",
+          "park",
+          "garden",
+          "park",
+          "zoo",
+          "park",
+          "fuel",
+          "fuel",
+          "parking",
+          "parking",
+          "bus",
+          "bus",
+          "lodging",
+          "lodging",
+          "hotel",
+          "lodging",
+          "marker"
+        ],
+        "icon-allow-overlap": false,
+        "icon-padding": 2,
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#4a4a4a",
+        "text-halo-blur": 1,
+        "text-halo-color": "rgba(255,255,255,0.9)",
+        "text-halo-width": 1.3
+      },
+      "maxzoom": 19
+    },
+    {
+      "id": "poi-label-full",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "poi",
+      "minzoom": 19,
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "==",
+          "rank",
+          1
+        ]
+      ],
+      "layout": {
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          0.5,
+          18,
+          0.75,
+          20,
+          0.85
+        ],
+        "text-anchor": "top",
+        "text-field": "{name}",
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-max-width": 8,
+        "text-offset": [
+          0,
+          1.1
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          10,
+          18,
+          12,
+          20,
+          12.5
+        ],
+        "visibility": "visible",
+        "icon-image": [
+          "match",
+          [
+            "get",
+            "class"
+          ],
+          "hospital",
+          "hospital",
+          "pharmacy",
+          "pharmacy",
+          "school",
+          "school",
+          "college",
+          "school",
+          "university",
+          "school",
+          "shop",
+          "shop",
+          "mall",
+          "shop",
+          "restaurant",
+          "restaurant",
+          "fast_food",
+          "restaurant",
+          "cafe",
+          "cafe",
+          "bar",
+          "bar",
+          "pub",
+          "bar",
+          "food_and_drink",
+          "restaurant",
+          "attraction",
+          "attraction",
+          "museum",
+          "museum",
+          "monument",
+          "attraction",
+          "mountain",
+          "attraction",
+          "place_of_worship",
+          "worship",
+          "bank",
+          "bank",
+          "atm",
+          "bank",
+          "townhall",
+          "townhall",
+          "airport",
+          "airport",
+          "airfield",
+          "airport",
+          "park",
+          "park",
+          "garden",
+          "park",
+          "zoo",
+          "park",
+          "fuel",
+          "fuel",
+          "parking",
+          "parking",
+          "bus",
+          "bus",
+          "lodging",
+          "lodging",
+          "hotel",
+          "lodging",
+          "marker"
+        ],
+        "icon-allow-overlap": true,
+        "icon-padding": 2,
+        "text-optional": true,
+        "icon-ignore-placement": true,
+        "text-allow-overlap": true,
+        "text-ignore-placement": true
+      },
+      "paint": {
+        "text-color": "#4a4a4a",
+        "text-halo-blur": 1,
+        "text-halo-color": "rgba(255,255,255,0.9)",
+        "text-halo-width": 1.3
+      },
+      "maxzoom": 24
+    },
+    {
+      "id": "airport-label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "aerodrome_label",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        [
+          "has",
+          "iata"
+        ]
+      ],
+      "layout": {
+        "icon-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          0.45,
+          14,
+          0.6
+        ],
+        "text-anchor": "top",
+        "text-field": "{name}",
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-max-width": 8,
+        "text-offset": [
+          0,
+          1.0
+        ],
+        "text-size": 11,
+        "visibility": "visible",
+        "icon-image": "airport",
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#666",
+        "text-halo-blur": 1,
+        "text-halo-color": "rgba(255,255,255,0.75)",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "road_major_label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "transportation_name",
+      "minzoom": 13,
+      "filter": [
+        "==",
+        "$type",
+        "LineString"
+      ],
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": "{name}",
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-letter-spacing": 0.1,
+        "text-rotation-alignment": "map",
+        "text-size": {
+          "base": 1.4,
+          "stops": [
+            [
+              10,
+              8
+            ],
+            [
+              20,
+              14
+            ]
+          ]
+        },
+        "text-transform": "uppercase",
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "#000",
+        "text-halo-color": "hsl(0, 0%, 100%)",
+        "text-halo-width": 2
+      }
+    },
+    {
+      "id": "place_label_other",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "place",
+      "minzoom": 8,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Point"
+        ],
+        [
+          "!",
+          [
+            "in",
+            [
+              "get",
+              "class"
+            ],
+            [
+              "literal",
+              [
+                "city",
+                "state",
+                "country",
+                "continent",
+                "neighbourhood",
+                "city_block"
+              ]
+            ]
+          ]
+        ],
+        [
+          "!",
+          [
+            "in",
+            [
+              "get",
+              "vnm_kind"
+            ],
+            [
+              "literal",
+              [
+                "khu_pho",
+                "ap"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "text-anchor": "center",
+        "text-field": "{name}",
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-max-width": 6,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          8.5,
+          10,
+          9.5,
+          12,
+          10,
+          14,
+          10.5,
+          16,
+          11,
+          18,
+          11.5,
+          20,
+          12
+        ],
+        "visibility": "visible",
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#666666",
+        "text-halo-blur": 0,
+        "text-halo-color": "rgba(255,255,255,0.92)",
+        "text-halo-width": 1.4
+      }
+    },
+    {
+      "id": "place-neighbourhood-label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "place",
+      "minzoom": 14,
+      "maxzoom": 24,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Point"
+        ],
+        [
+          "in",
+          [
+            "get",
+            "class"
+          ],
+          [
+            "literal",
+            [
+              "neighbourhood",
+              "city_block"
+            ]
+          ]
+        ],
+        [
+          "!",
+          [
+            "in",
+            [
+              "get",
+              "vnm_kind"
+            ],
+            [
+              "literal",
+              [
+                "khu_pho",
+                "ap"
+              ]
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": "{name}",
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          8.5,
+          16,
+          9.5,
+          18,
+          10,
+          20,
+          10.5
+        ],
+        "text-max-width": 6,
+        "text-letter-spacing": 0.02,
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#8a8a8a",
+        "text-halo-color": "rgba(255,255,255,0.9)",
+        "text-halo-width": 1.1,
+        "text-opacity": 0.78
+      }
+    },
+    {
+      "id": "place-ap-label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "place",
+      "minzoom": 12,
+      "maxzoom": 24,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Point"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "vnm_kind"
+          ],
+          "ap"
+        ]
+      ],
+      "layout": {
+        "text-field": "{name}",
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          8,
+          14,
+          8.5,
+          16,
+          9,
+          18,
+          9.5,
+          20,
+          10
+        ],
+        "text-max-width": 5,
+        "text-letter-spacing": 0.01,
+        "text-padding": 3,
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#8f8f8f",
+        "text-halo-color": "rgba(255,255,255,0.9)",
+        "text-halo-width": 1.0,
+        "text-opacity": 0.72
+      }
+    },
+    {
+      "id": "place-khu-pho-label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "place",
+      "minzoom": 14,
+      "maxzoom": 24,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "Point"
+        ],
+        [
+          "==",
+          [
+            "get",
+            "vnm_kind"
+          ],
+          "khu_pho"
+        ]
+      ],
+      "layout": {
+        "text-field": "{name}",
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          14,
+          8.5,
+          16,
+          9,
+          18,
+          9.5,
+          20,
+          10
+        ],
+        "text-max-width": 4,
+        "text-letter-spacing": 0.01,
+        "text-padding": 3,
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#999999",
+        "text-halo-color": "rgba(255,255,255,0.88)",
+        "text-halo-width": 0.9,
+        "text-opacity": 0.68
+      }
+    },
+    {
+      "id": "place_label_city",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "place",
+      "maxzoom": 24,
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Point"
+        ],
+        [
+          "==",
+          "class",
+          "city"
+        ]
+      ],
+      "layout": {
+        "text-field": "{name}",
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-max-width": 10,
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          10,
+          8,
+          11.5,
+          10,
+          12,
+          12,
+          12.5,
+          14,
+          13,
+          16,
+          13.5,
+          18,
+          14,
+          20,
+          14.5
+        ]
+      },
+      "paint": {
+        "text-color": "#1f1f1f",
+        "text-halo-blur": 0,
+        "text-halo-color": "hsla(0, 0%, 100%, 0.75)",
+        "text-halo-width": 2
+      },
+      "minzoom": 6
+    },
+    {
+      "id": "water-name",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "water",
+      "minzoom": 10,
+      "maxzoom": 24,
+      "filter": [
+        "all",
+        [
+          "==",
+          "$type",
+          "Polygon"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          10,
+          10,
+          14,
+          11.5,
+          18,
+          12.5
+        ],
+        "text-max-width": 6,
+        "text-padding": 2,
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#2f6f89",
+        "text-halo-color": "rgba(255,255,255,0.92)",
+        "text-halo-width": 1.0
+      }
+    },
+    {
+      "id": "waterway-name",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "waterway",
+      "minzoom": 12,
+      "maxzoom": 24,
+      "filter": [
+        "all",
+        [
+          "==",
+          [
+            "geometry-type"
+          ],
+          "LineString"
+        ],
+        [
+          "has",
+          "name"
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          9.5,
+          16,
+          10.5,
+          20,
+          11.5
+        ],
+        "symbol-placement": "line",
+        "text-max-angle": 30,
+        "text-padding": 2,
+        "text-keep-upright": true,
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#2f6f89",
+        "text-halo-color": "rgba(255,255,255,0.9)",
+        "text-halo-width": 0.9
+      }
+    },
+    {
+      "id": "peak-label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "peak",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          9.5,
+          16,
+          10.5,
+          20,
+          11.5
+        ],
+        "text-max-width": 6,
+        "text-padding": 2,
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#6b5436",
+        "text-halo-color": "rgba(255,255,255,0.9)",
+        "text-halo-width": 0.9
+      }
+    },
+    {
+      "id": "protected-area-label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "landcover",
+      "minzoom": 8,
+      "maxzoom": 24,
+      "filter": [
+        "in",
+        "class",
+        "national_park",
+        "protected_area"
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          9.5,
+          13,
+          11,
+          18,
+          12
+        ],
+        "text-max-width": 6,
+        "text-padding": 2,
+        "text-letter-spacing": 0.02,
+        "text-optional": true
+      },
+      "paint": {
+        "text-color": "#3f6b45",
+        "text-halo-color": "rgba(255,255,255,0.92)",
+        "text-halo-width": 1.0
+      }
+    },
+    {
+      "id": "admin-province-label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "admin_province_label",
+      "minzoom": 6,
+      "maxzoom": 10,
+      "layout": {
+        "text-field": "{name}",
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          11.5,
+          8,
+          13.5,
+          10,
+          15
+        ],
+        "text-max-width": 7,
+        "text-letter-spacing": 0.04,
+        "text-transform": "uppercase"
+      },
+      "paint": {
+        "text-color": "#5b4636",
+        "text-halo-color": "rgba(255,255,255,0.95)",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "admin-commune-label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "admin_commune_label",
+      "minzoom": 11,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": "{name}",
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          13,
+          13,
+          13.5,
+          16,
+          14.5,
+          18,
+          15.5,
+          20,
+          16
+        ],
+        "text-max-width": 6
+      },
+      "paint": {
+        "text-color": "#6b5b4a",
+        "text-halo-color": "rgba(255,255,255,0.95)",
+        "text-halo-width": 1.2
+      }
+    },
+    {
+      "id": "islands-reef-label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "islands",
+      "minzoom": 5,
+      "maxzoom": 24,
+      "filter": [
+        "in",
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "reef",
+            "bank"
+          ]
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          9,
+          6,
+          9.5,
+          8,
+          10,
+          12,
+          10,
+          16,
+          10.5,
+          20,
+          11
+        ],
+        "text-max-width": 8,
+        "text-letter-spacing": 0.01,
+        "text-padding": 5,
+        "text-optional": true,
+        "symbol-sort-key": [
+          "get",
+          "priority"
+        ]
+      },
+      "paint": {
+        "text-color": "#3f6775",
+        "text-halo-color": "rgba(255,255,255,0.95)",
+        "text-halo-width": 1.2,
+        "text-opacity": 0.95
+      }
+    },
+    {
+      "id": "islands-islet-label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "islands",
+      "minzoom": 6,
+      "maxzoom": 24,
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "islet"
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          9.5,
+          8,
+          10,
+          10,
+          10.5,
+          14,
+          11,
+          18,
+          11.5
+        ],
+        "text-max-width": 7,
+        "text-letter-spacing": 0.01,
+        "text-padding": 5,
+        "text-optional": true,
+        "symbol-sort-key": [
+          "get",
+          "priority"
+        ]
+      },
+      "paint": {
+        "text-color": "#2f6370",
+        "text-halo-color": "rgba(255,255,255,0.95)",
+        "text-halo-width": 1.2,
+        "text-opacity": 0.96
+      }
+    },
+    {
+      "id": "islands-island-label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "islands",
+      "minzoom": 5,
+      "maxzoom": 24,
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "island"
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          5,
+          9.5,
+          6,
+          10,
+          8,
+          11,
+          10,
+          12,
+          13,
+          13,
+          18,
+          14.5
+        ],
+        "text-max-width": 8,
+        "text-letter-spacing": 0.02,
+        "text-padding": 4,
+        "symbol-sort-key": [
+          "get",
+          "priority"
+        ]
+      },
+      "paint": {
+        "text-color": "#1b5e6e",
+        "text-halo-color": "rgba(255,255,255,0.95)",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "islands-archipelago-label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "islands",
+      "minzoom": 8,
+      "maxzoom": 24,
+      "filter": [
+        "==",
+        [
+          "get",
+          "kind"
+        ],
+        "archipelago"
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          11.5,
+          10,
+          13,
+          13,
+          14.5,
+          18,
+          16
+        ],
+        "text-max-width": 8,
+        "text-letter-spacing": 0.03,
+        "text-padding": 2,
+        "symbol-sort-key": [
+          "get",
+          "priority"
+        ]
+      },
+      "paint": {
+        "text-color": "#0b5563",
+        "text-halo-color": "rgba(255,255,255,0.95)",
+        "text-halo-width": 1.8
+      }
+    },
+    {
+      "id": "sovereignty-label",
+      "type": "symbol",
+      "source": "vietnam",
+      "source-layer": "sovereignty",
+      "minzoom": 3,
+      "maxzoom": 24,
+      "layout": {
+        "text-field": "{name}",
+        "text-font": [
+          "Noto Sans Bold"
+        ],
+        "text-size": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          3,
+          11,
+          6,
+          14,
+          10,
+          16,
+          18,
+          18,
+          20,
+          18
+        ],
+        "text-max-width": 8,
+        "text-letter-spacing": 0.05,
+        "text-allow-overlap": true,
+        "symbol-sort-key": [
+          "get",
+          "priority"
+        ]
+      },
+      "paint": {
+        "text-color": "#0b4f6c",
+        "text-halo-color": "rgba(255,255,255,0.95)",
+        "text-halo-width": 1.8
+      }
+    }
+  ]
+}
