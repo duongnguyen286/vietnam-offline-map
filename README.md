@@ -1,3 +1,19 @@
+# Vietnam Offline Map
+
+Triển khai bản đồ Việt Nam offline bằng TileServer GL và Docker.
+
+## Tải bộ cài đặt
+
+[Download bản đồ offline đầy đủ](https://github.com/duongnguyen286/vietnam-offline-map/releases/latest/download/TileServer-GL-Viet-Nam.zip)
+
+## Công nghệ sử dụng
+
+- Docker
+- TileServer GL
+- MBTiles
+- PMTiles
+- OpenGIS.VN
+
 # Cài bản đồ Việt Nam với TileServer GL trên Docker
 
 Gói TileServer-GL-Viet-Nam.zip chạy một container để tạo ảnh bản đồ PNG trên máy của bạn. Gói đã có dữ liệu Việt Nam và image Docker cho Linux x86-64. Máy đích cần có Docker Engine và Docker Compose v2. Trên Windows, dùng Docker Desktop ở chế độ Linux containers.
