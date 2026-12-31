@@ -1,95 +1,65 @@
-# Vietnam Offline Map
+# Bản đồ Việt Nam ngoại tuyến với TileServer GL
 
-TileServer GL chạy trong một container Docker, đọc dữ liệu MBTiles và PMTiles trên đĩa và trả ảnh bản đồ Việt Nam cho trình duyệt.
+**[Tải bộ cài TileServer-GL-Viet-Nam.zip · v1.0.1](https://github.com/duongnguyen286/vietnam-offline-map/releases/download/v1.0.1/TileServer-GL-Viet-Nam.zip)**
 
-**Truy cập qua mạng:** Docker công bố cổng TCP `8790` trên tất cả giao diện IPv4 của máy chủ. Bạn không cần khai báo `MAP_IP` hay tạo tệp `.env`. Dùng IP hoặc tên miền của máy chủ để truy cập, ví dụ `http://192.168.1.50:8790/`.
+Chỉ cần chuyển **một tệp ZIP** đến máy đã cài Docker. Gói có sẵn image TileServer GL, `compose.yaml`, dữ liệu bản đồ, phông chữ, biểu tượng và hướng dẫn Word. Máy chủ có thể chạy khi không có Internet. Trên GitHub, hãy chọn đúng tệp ZIP ở liên kết trên vì mục `Source code` chỉ chứa mã nguồn và tài liệu.
 
-> Dịch vụ không có đăng nhập và cho phép đọc cả dữ liệu vector. Trước khi khởi động, giới hạn luồng vào theo mạng được phép. Các cổng Docker công bố [có thể bỏ qua quy tắc UFW](https://docs.docker.com/engine/network/packet-filtering-firewalls/#docker-and-ufw). Nếu chỉ dùng trên máy cài, thay `0.0.0.0` bằng `127.0.0.1` trong mục `ports`.
+Docker mở cổng TCP `8790` trên mọi giao diện IPv4 của máy chủ (`0.0.0.0`). **Không cần đặt `MAP_IP` hay tạo `.env`.** TileServer GL tạo đường dẫn ảnh theo địa chỉ mà trình duyệt dùng để truy cập.
 
-## Tải bộ cài đặt
+> Dịch vụ cho phép đọc cả ảnh và dữ liệu vector mà không cần đăng nhập. Hãy giới hạn cổng theo mạng được phép trước khi chạy. Trên Ubuntu, [cổng Docker có thể bỏ qua quy tắc UFW](https://docs.docker.com/engine/network/packet-filtering-firewalls/#docker-and-ufw).
 
-1. [Tải dữ liệu và Docker image trong bộ cài offline](https://github.com/duongnguyen286/vietnam-offline-map/releases/latest/download/TileServer-GL-Viet-Nam.zip). Bản sao Git chỉ có cấu hình và tài liệu.
-2. [Tải compose.yaml từ nhánh main](https://raw.githubusercontent.com/duongnguyen286/vietnam-offline-map/main/compose.yaml) và dùng thay bản trong ZIP **v1.0.0**. Bản trong ZIP này chỉ mở cổng trên `127.0.0.1`. Nếu cài ngoại tuyến, chuyển cả hai tệp sang máy đích.
+## 1. Cài đặt trên Ubuntu
 
-**Đã cài bản cũ trên Ubuntu?** Trong thư mục triển khai, sao lưu cấu hình đã tùy chỉnh. Nếu dùng Git, chạy `git pull --ff-only`. Nếu cài từ ZIP, chỉ thay `compose.yaml` như trên. Sau đó làm theo [mục 6](#6-đổi-cổng-và-xem-từ-máy-khác). Giữ nguyên `server/` và Docker image đang có.
+Máy chủ cần Docker Engine cho Linux x86-64, Docker Compose v2 có hỗ trợ `--wait` và công cụ giải nén ZIP. Nếu đã chạy bản cũ, xem [cách nâng cấp](#nang-cap) trước khi giải nén.
 
-## 1. Giải nén và kiểm tra Docker
+Mở terminal tại thư mục chứa tệp vừa tải.
 
-Máy đích cần Docker Engine chạy Linux x86-64 và Docker Compose v2. Trên Windows, dùng Docker Desktop ở chế độ Linux containers. Giải nén toàn bộ tệp ZIP, cập nhật `compose.yaml` rồi mở terminal trong thư mục có `compose.yaml`, `server/` và `tileserver-gl.tar`.
-
-```
+```sh
+unzip TileServer-GL-Viet-Nam.zip
+cd TileServer-GL-Viet-Nam
 docker version
 docker compose version
-docker info --format "{{.OSType}}/{{.Architecture}}"
 ```
 
-Lệnh đầu phải có cả Client và Server. Kiến trúc thử nghiệm là linux/x86_64. Nếu Docker chưa chạy, mở Docker Desktop hoặc khởi động dịch vụ Docker trên Linux.
+Khi `docker version` hiển thị cả Client và Server, nạp image từ tệp và khởi động dịch vụ.
 
-## 2. Nạp image và khởi động máy chủ
-
-Chạy lần lượt bốn lệnh dưới đây. Không cần tài khoản dịch vụ bản đồ hay API key. Lệnh đầu nạp image từ ổ đĩa. Lệnh kiểm tra cấu hình sẽ không in gì khi thành công.
-
-```
+```sh
 docker image load --input tileserver-gl.tar
 docker compose config --quiet
 docker compose up -d --wait --wait-timeout 120 --pull never
 docker compose ps
+docker compose port tiles 8080
+curl -fsS http://localhost:8790/health
 ```
 
-Chờ dịch vụ tiles báo healthy. Docker ánh xạ cổng 8790 của máy đang cài sang cổng 8080 trong container. Nếu cổng đã được dùng, xem mục 6.
+Kết quả mong đợi là dịch vụ `tiles` ở trạng thái `healthy`, cổng `0.0.0.0:8790` và phản hồi `OK`. Cổng `8080` nằm trong container. Nếu cổng `8790` đã có dịch vụ khác dùng, xem [cách đổi cổng](#doi-cong).
 
-## 3. Xem bản đồ ngay trên máy cài
+Trên Windows, chọn Linux containers trong Docker Desktop, giải nén bằng File Explorer rồi mở PowerShell trong thư mục có `compose.yaml`. Dùng các lệnh Docker như trên và thay `curl` bằng `curl.exe`.
 
-Mở [http://127.0.0.1:8790/](http://127.0.0.1:8790/) rồi chọn nút Raster của mục Viet Nam. Bạn cũng có thể mở trực tiếp các liên kết sau khi máy chủ chạy.
+## 2. Mở bản đồ từ máy khác
 
-[Bản đồ Việt Nam mức 6](http://127.0.0.1:8790/styles/vietnam/?raster#6/15.5/109.5) để kiểm tra nhãn Hoàng Sa, Trường Sa và Biển Đông.
+Trên Ubuntu, chạy `hostname -I` hoặc `ip -br -4 addr`. Chọn IP của card mạng mà máy khách có thể kết nối, hoặc dùng tên miền đã trỏ đến máy chủ. Bỏ qua địa chỉ của cầu mạng Docker.
 
-[Hồ Hoàn Kiếm](http://127.0.0.1:8790/styles/vietnam/?raster#16/21.0288/105.8510) để kiểm tra đường phố, hồ nước và tên tiếng Việt.
+Thay `<may-chu>` trong các địa chỉ dưới đây bằng IP hoặc tên miền đó, bỏ cả hai dấu ngoặc. Dùng `localhost` khi trình duyệt chạy ngay trên máy chủ. `0.0.0.0` chỉ cho biết Docker đang lắng nghe trên mọi giao diện IPv4.
 
-[Trạng thái máy chủ](http://127.0.0.1:8790/health) phải trả về OK. Kiểm tra thêm ảnh ở địa chỉ dưới đây để xác nhận bộ kết xuất hoạt động.
-
-```
-http://127.0.0.1:8790/styles/vietnam/13/6504/3606.png
-```
-
-Nếu Docker chạy trên máy chủ từ xa, hãy xem mục 6. Địa chỉ 127.0.0.1 luôn chỉ máy đang mở trình duyệt.
-
-## 4. Chuẩn bị dữ liệu và cấu hình bản đồ
-
-Giữ nguyên cấu trúc bên dưới khi cập nhật dữ liệu. Dùng phiên bản `compose.yaml` và tài liệu đi kèm trên nhánh `main` để truy cập qua mạng.
-
-| Tệp hoặc thư mục | Vai trò |
+| Mục cần kiểm tra | Địa chỉ mở trong trình duyệt |
 | --- | --- |
-| compose.yaml | Chạy một container maptiler/tileserver-gl:v5.8.0 với hai CPU và giới hạn bộ nhớ 1.200 MiB. |
-| tileserver-gl.tar | Image TileServer GL đầy đủ để cài khi máy không có Internet. Bản light không kết xuất ảnh PNG. |
-| server/mbtiles/vietnam.mbtiles | Nguồn vector Việt Nam. Tệp trong gói có mức thu phóng từ 3 đến 13. |
-| server/pmtiles/world-z0-6.pmtiles | Nền thế giới khi thu nhỏ bản đồ. |
-| server/config.json | Khai báo hai nguồn dữ liệu vn và world, đường dẫn tài nguyên và kiểu hiển thị vietnam. |
-| server/styles/vietnam.json | Quy tắc vẽ đường, nước, địa danh và nhãn biển đảo. |
-| server/fonts/ và server/sprites/ | Phông chữ và biểu tượng được lưu tại máy. |
+| Trạng thái trả về `OK` | `http://<may-chu>:8790/health` |
+| Trang chủ, chọn **Raster** ở mục **Viet Nam** | `http://<may-chu>:8790/` |
+| Việt Nam, Hoàng Sa và Trường Sa | `http://<may-chu>:8790/styles/vietnam/?raster#6/15.5/109.5` |
+| Khu vực Hồ Hoàn Kiếm | `http://<may-chu>:8790/styles/vietnam/?raster#16/21.0288/105.8510` |
+| Một ảnh PNG để kiểm tra kết xuất | `http://<may-chu>:8790/styles/vietnam/13/6504/3606.png` |
 
-## 5. Nếu cần dựng lại gói trên máy có Internet
+<a id="doi-cong"></a>
+## 3. Đổi cổng nếu cần
 
-Tải đúng image theo [hướng dẫn chính thức của TileServer GL](https://tileserver.readthedocs.io/en/latest/installation.html). Nếu máy cài không có Internet, chạy cả hai lệnh trên máy Linux x86-64 hoặc Docker Desktop dùng Linux x86-64, sau đó chuyển tệp TAR cùng thư mục server/ và compose.yaml.
-
-```
-docker pull maptiler/tileserver-gl:v5.8.0
-docker image save -o tileserver-gl.tar maptiler/tileserver-gl:v5.8.0
-```
-
-Tại [trang tải dữ liệu OpenGIS.VN](https://maps.opengis.vn/download/), đọc điều kiện sử dụng rồi chọn MBTiles Việt Nam và PMTiles nền thế giới. Giữ bản sao thư mục server/ trước khi thay hai tệp theo bảng trên. Không tải hàng loạt ảnh từ API công cộng.
-
-Giữ kiểu hiển thị cục bộ nếu lớp dữ liệu tương thích. Nguồn Việt Nam dùng mbtiles://{vn}, nền thế giới dùng pmtiles://{world}. Kiểm tra đường dẫn fonts và sprites trước khi đổi kiểu. Tệp định dạng mặc định của nhà cung cấp có thể còn trỏ tới dịch vụ bên ngoài.
-
-## 6. Đổi cổng và xem từ máy khác
-
-Mặc định `0.0.0.0:8790` trên máy chủ chuyển tới cổng `8080` trong container. Để dùng cổng khác, thêm hoặc sửa dòng sau trong tệp `.env` cạnh `compose.yaml`. Ví dụ với cổng 9000:
+Để chuyển sang cổng `9000`, tạo hoặc sửa tệp `.env` cạnh `compose.yaml`. Thêm hoặc cập nhật dòng sau.
 
 ```dotenv
 MAP_PORT=9000
 ```
 
-Sau khi đổi cổng hoặc nâng cấp từ bản cũ, chạy trong thư mục dự án. Compose sẽ tạo lại container trong thời gian ngắn. Chỉ chạy `docker compose restart` sẽ không cập nhật ánh xạ cổng.
+Chạy các lệnh sau trong thư mục cài đặt để Docker tạo lại container với cổng mới.
 
 ```sh
 docker compose config --quiet
@@ -97,34 +67,50 @@ docker compose up -d --force-recreate --wait --wait-timeout 120 --pull never til
 docker compose port tiles 8080
 ```
 
-Kết quả dự kiến là `0.0.0.0:9000` với ví dụ trên, hoặc `0.0.0.0:8790` khi dùng mặc định. Trên Ubuntu, dùng `hostname -I` để tìm địa chỉ máy chủ mà máy khách truy cập được. Từ máy khác, thay IP và cổng mẫu bên dưới rồi kiểm tra:
+Khi lệnh cuối trả về `0.0.0.0:9000`, kiểm tra `http://<may-chu>:9000/health` từ máy khách. Cập nhật cổng trong quy tắc mạng và ứng dụng. Lệnh `docker compose restart` giữ nguyên ánh xạ cổng cũ.
 
-```sh
-curl -fsS http://192.168.1.50:9000/health
-curl -fsS http://192.168.1.50:9000/styles/vietnam.json
+<a id="nang-cap"></a>
+## 4. Nâng cấp máy đang chạy
+
+1. Sao lưu thư mục cũ, đặc biệt là `.env`, kiểu bản đồ và dữ liệu đã tùy chỉnh. Giải nén **toàn bộ ZIP mới vào một thư mục riêng**.
+2. Nếu đã đổi cổng, đặt lại `MAP_PORT` trong `.env` của thư mục mới. Kiểm tra các tùy chỉnh cần giữ. Có thể chạy `sha256sum -c SHA256SUMS.txt --quiet` trong thư mục mới trước khi sửa tệp để kiểm tra gói.
+3. Trong thư mục cũ, chạy `docker compose down` khi có thể tạm dừng dịch vụ.
+4. Trong thư mục mới có `compose.yaml`, chạy các lệnh từ `docker image load` ở mục 1. Nếu cổng đã thay đổi, thay `8790` trong lệnh kiểm tra. Kiểm tra lại từ máy khách theo mục 2.
+
+Để quay lại, chạy `docker compose down` trong thư mục mới rồi chạy `docker compose up -d --pull never` trong thư mục cũ.
+
+## 5. Tích hợp với Leaflet
+
+Dùng [mẫu URL ảnh PNG](https://tileserver.readthedocs.io/en/latest/endpoints.html) sau, thay `<may-chu>` và cổng theo nơi triển khai. Leaflet tự điền `{z}`, `{x}` và `{y}`.
+
+```text
+http://<may-chu>:8790/styles/vietnam/{z}/{x}/{y}.png
 ```
 
-Lệnh đầu trả về `OK`. Kiểm tra trường `tiles` của lệnh thứ hai và mở `http://192.168.1.50:9000/` trên trình duyệt. Nếu chỉ truy cập được tại máy chủ, kiểm tra định tuyến và luật cho phép TCP từ mạng máy khách.
+Nếu ứng dụng dùng HTTPS, hãy đặt bản đồ sau proxy HTTPS, ưu tiên cùng tên miền. Giới hạn truy cập trực tiếp vào cổng Docker. Có thể cấu hình `TILESERVER_GL_ALLOWED_HOSTS` trong `.env` để kiểm soát tên máy dùng khi tạo URL. Biến này không xác thực người dùng.
 
-TileServer GL tạo URL theo địa chỉ mà máy khách gọi. Khi dùng reverse proxy, cấu hình proxy ghi đè các header chuyển tiếp bằng giá trị tin cậy. Có thể đặt `TILESERVER_GL_ALLOWED_HOSTS` trong `.env` theo [.env.example](.env.example) để [giới hạn tên máy dùng khi tạo URL tuyệt đối](https://github.com/maptiler/tileserver-gl/blob/v5.8.0/README.md). Tùy chọn này không kiểm soát quyền truy cập. Với dịch vụ công khai, dùng HTTPS, xác thực và giới hạn truy cập trực tiếp vào cổng Docker.
+Giữ đầy đủ ghi nguồn trong trường `attribution` của `/styles/vietnam.json`, bao gồm © OpenGIS.VN — maps.opengis.vn và © OpenStreetMap contributors (ODbL). Giữ nguyên nhãn, đường viền các quần đảo và đối chiếu với nguồn được đơn vị phê duyệt trước khi sử dụng chính thức.
 
-## 7. Vận hành và xử lý lỗi
+## 6. Vận hành và xử lý lỗi
 
-| Nhu cầu | Lệnh hoặc thao tác |
+| Hiện tượng hoặc nhu cầu | Cách kiểm tra và xử lý |
 | --- | --- |
-| Kiểm tra dịch vụ | docker compose ps |
-| Xem 60 dòng nhật ký | docker compose logs --tail 60 tiles |
-| Dừng và mở lại | docker compose stop rồi docker compose start |
-| Áp dụng thay đổi dữ liệu | docker compose restart tiles, chờ healthy rồi nhấn Ctrl+F5. Mỗi lần khởi động, thư mục server/ được sao chép vào ổ dữ liệu Docker. |
-| Lỗi 500 hoặc 503 | Kiểm tra log. Với Font load error, khôi phục server/fonts/. Nếu quá thời gian, kiểm tra RAM của Docker, tệp dữ liệu và kiểu bản đồ. |
-| Thiếu chi tiết đường phố | Mức 14–19 dùng dữ liệu mức 13 để vẽ phóng lớn. Muốn thêm đối tượng cần nguồn có mức chi tiết cao hơn. |
+| Chỉ máy chủ mở được bản đồ | Kiểm tra `docker compose port tiles 8080`, IP, định tuyến, tường lửa và quy tắc mạng của máy chủ. Thử đường dẫn `/health` từ máy khách. |
+| Dịch vụ chưa sẵn sàng hoặc ảnh trả lỗi 500, 503 | Xem `docker compose logs --tail 60 tiles`. Kiểm tra RAM, tệp dữ liệu và thư mục `server/fonts/` nếu có lỗi phông chữ. |
+| Cần dừng hoặc bật lại | Chạy `docker compose stop` hoặc `docker compose start`. |
+| Đã cập nhật nội dung trong `server/` | Chạy `docker compose restart tiles`. Khi khởi động, container sao chép dữ liệu vào ổ lưu trữ của Docker. Chờ `healthy` rồi tải lại trang. |
+| Phóng to nhưng không thấy thêm đường | Dữ liệu Việt Nam có mức 3–13. Các mức 14–19 vẽ phóng lớn từ mức 13. |
 
-## 8. Đường dẫn ảnh cho ứng dụng
+## 7. Thành phần trong bộ cài
 
-Trong mẫu [đường dẫn ảnh PNG của TileServer GL](https://tileserver.readthedocs.io/en/latest/endpoints.html), thay địa chỉ và cổng bằng thông tin máy chủ thực tế. Leaflet tự điền `{z}`, `{x}`, `{y}`. Nếu giao diện dùng HTTPS, phục vụ bản đồ qua HTTPS, ưu tiên cùng tên miền.
+| Tệp hoặc thư mục | Vai trò |
+| --- | --- |
+| `compose.yaml` và `.env.example` | Cấu hình chạy dịch vụ và mẫu tùy chọn nếu cần đổi cổng. |
+| `tileserver-gl.tar` | Image `maptiler/tileserver-gl:v5.8.0` cho Linux x86-64, hỗ trợ kết xuất PNG. |
+| `server/mbtiles/vietnam.mbtiles` | Dữ liệu vector Việt Nam. |
+| `server/pmtiles/world-z0-6.pmtiles` | Nền thế giới khi thu nhỏ. |
+| `server/config.json` và `server/styles/vietnam.json` | Nguồn dữ liệu, kiểu hiển thị và nhãn bản đồ. |
+| `server/fonts/` và `server/sprites/` | Phông chữ và biểu tượng cục bộ. |
+| `SHA256SUMS.txt` | Mã kiểm tra cho từng tệp trong gói. |
 
-```
-http://192.168.1.50:8790/styles/vietnam/{z}/{x}/{y}.png
-```
-
-Giữ ghi nguồn © OpenGIS.VN — maps.opengis.vn và © OpenStreetMap contributors (ODbL). Giữ nguyên nhãn và đường viền các quần đảo. Đối chiếu bản đồ tham khảo với nguồn được đơn vị phê duyệt trước khi sử dụng chính thức.
+Khi cần cập nhật dữ liệu, xem [nguồn OpenGIS.VN](https://maps.opengis.vn/download/) và điều kiện sử dụng. Sao lưu `server/`, kiểm tra các lớp dữ liệu có tương thích với kiểu hiển thị hiện tại và giữ đường dẫn tài nguyên cục bộ để chạy ngoại tuyến.
