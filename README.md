@@ -1,26 +1,21 @@
 # Vietnam Offline Map
 
-Triển khai bản đồ Việt Nam offline bằng TileServer GL và Docker.
+TileServer GL chạy trong một container Docker, đọc dữ liệu MBTiles và PMTiles trên đĩa và trả ảnh bản đồ Việt Nam cho trình duyệt.
+
+**Truy cập qua mạng:** Docker công bố cổng TCP `8790` trên tất cả giao diện IPv4 của máy chủ. Bạn không cần khai báo `MAP_IP` hay tạo tệp `.env`. Dùng IP hoặc tên miền của máy chủ để truy cập, ví dụ `http://192.168.1.50:8790/`.
+
+> Dịch vụ không có đăng nhập và cho phép đọc cả dữ liệu vector. Trước khi khởi động, giới hạn luồng vào theo mạng được phép. Các cổng Docker công bố [có thể bỏ qua quy tắc UFW](https://docs.docker.com/engine/network/packet-filtering-firewalls/#docker-and-ufw). Nếu chỉ dùng trên máy cài, thay `0.0.0.0` bằng `127.0.0.1` trong mục `ports`.
 
 ## Tải bộ cài đặt
 
-[Download bản đồ offline đầy đủ](https://github.com/duongnguyen286/vietnam-offline-map/releases/latest/download/TileServer-GL-Viet-Nam.zip)
+1. [Tải dữ liệu và Docker image trong bộ cài offline](https://github.com/duongnguyen286/vietnam-offline-map/releases/latest/download/TileServer-GL-Viet-Nam.zip). Bản sao Git chỉ có cấu hình và tài liệu.
+2. [Tải compose.yaml từ nhánh main](https://raw.githubusercontent.com/duongnguyen286/vietnam-offline-map/main/compose.yaml) và dùng thay bản trong ZIP **v1.0.0**. Bản trong ZIP này chỉ mở cổng trên `127.0.0.1`. Nếu cài ngoại tuyến, chuyển cả hai tệp sang máy đích.
 
-## Công nghệ sử dụng
-
-- Docker
-- TileServer GL
-- MBTiles
-- PMTiles
-- OpenGIS.VN
-
-# Cài bản đồ Việt Nam với TileServer GL trên Docker
-
-Gói TileServer-GL-Viet-Nam.zip chạy một container để tạo ảnh bản đồ PNG trên máy của bạn. Gói đã có dữ liệu Việt Nam và image Docker cho Linux x86-64. Máy đích cần có Docker Engine và Docker Compose v2. Trên Windows, dùng Docker Desktop ở chế độ Linux containers.
+**Đã cài bản cũ trên Ubuntu?** Trong thư mục triển khai, sao lưu cấu hình đã tùy chỉnh. Nếu dùng Git, chạy `git pull --ff-only`. Nếu cài từ ZIP, chỉ thay `compose.yaml` như trên. Sau đó làm theo [mục 6](#6-đổi-cổng-và-xem-từ-máy-khác). Giữ nguyên `server/` và Docker image đang có.
 
 ## 1. Giải nén và kiểm tra Docker
 
-Giải nén toàn bộ tệp ZIP. Mở PowerShell hoặc terminal trong thư mục TileServer-GL-Viet-Nam chứa compose.yaml. Không chạy lệnh bên trong cửa sổ xem tệp nén.
+Máy đích cần Docker Engine chạy Linux x86-64 và Docker Compose v2. Trên Windows, dùng Docker Desktop ở chế độ Linux containers. Giải nén toàn bộ tệp ZIP, cập nhật `compose.yaml` rồi mở terminal trong thư mục có `compose.yaml`, `server/` và `tileserver-gl.tar`.
 
 ```
 docker version
@@ -61,7 +56,7 @@ Nếu Docker chạy trên máy chủ từ xa, hãy xem mục 6. Địa chỉ 127
 
 ## 4. Chuẩn bị dữ liệu và cấu hình bản đồ
 
-Gói ZIP đã có đủ các tệp dưới đây. Nếu chỉ muốn cài và xem bản đồ, giữ nguyên cấu trúc này. Khi cập nhật bản đồ, dùng bảng để đối chiếu đúng nguồn với đúng tệp.
+Giữ nguyên cấu trúc bên dưới khi cập nhật dữ liệu. Dùng phiên bản `compose.yaml` và tài liệu đi kèm trên nhánh `main` để truy cập qua mạng.
 
 | Tệp hoặc thư mục | Vai trò |
 | --- | --- |
@@ -88,15 +83,30 @@ Giữ kiểu hiển thị cục bộ nếu lớp dữ liệu tương thích. Ngu
 
 ## 6. Đổi cổng và xem từ máy khác
 
-Mặc định chỉ máy cài đặt truy cập được dịch vụ. Để đổi cổng, tạo tệp .env cạnh compose.yaml, nhập MAP_PORT=8791, lưu lại và chạy lệnh khởi động ở mục 2. Thay 8790 bằng 8791 trong toàn bộ địa chỉ và lệnh kiểm tra.
+Mặc định `0.0.0.0:8790` trên máy chủ chuyển tới cổng `8080` trong container. Để dùng cổng khác, thêm hoặc sửa dòng sau trong tệp `.env` cạnh `compose.yaml`. Ví dụ với cổng 9000:
 
-Nếu đã có quyền SSH vào máy chủ Linux, dùng [chuyển tiếp cổng SSH](https://man.openbsd.org/ssh.1) trên máy cá nhân. Thay ten_dang_nhap và may_chu bằng thông tin thực tế. Giữ terminal mở trong lúc xem bản đồ.
-
-```
-ssh -N -L 127.0.0.1:8790:127.0.0.1:8790 ten_dang_nhap@may_chu
+```dotenv
+MAP_PORT=9000
 ```
 
-Mở liên kết ở mục 3 trên máy cá nhân. Gói này cho phép đọc cả dữ liệu vector phục vụ xem thử. Trước khi mở cho mạng cơ quan, nên đặt sau cổng truy cập có HTTPS và xác thực, giới hạn đường dẫn và quyền truy cập.
+Sau khi đổi cổng hoặc nâng cấp từ bản cũ, chạy trong thư mục dự án. Compose sẽ tạo lại container trong thời gian ngắn. Chỉ chạy `docker compose restart` sẽ không cập nhật ánh xạ cổng.
+
+```sh
+docker compose config --quiet
+docker compose up -d --force-recreate --wait --wait-timeout 120 --pull never tiles
+docker compose port tiles 8080
+```
+
+Kết quả dự kiến là `0.0.0.0:9000` với ví dụ trên, hoặc `0.0.0.0:8790` khi dùng mặc định. Trên Ubuntu, dùng `hostname -I` để tìm địa chỉ máy chủ mà máy khách truy cập được. Từ máy khác, thay IP và cổng mẫu bên dưới rồi kiểm tra:
+
+```sh
+curl -fsS http://192.168.1.50:9000/health
+curl -fsS http://192.168.1.50:9000/styles/vietnam.json
+```
+
+Lệnh đầu trả về `OK`. Kiểm tra trường `tiles` của lệnh thứ hai và mở `http://192.168.1.50:9000/` trên trình duyệt. Nếu chỉ truy cập được tại máy chủ, kiểm tra định tuyến và luật cho phép TCP từ mạng máy khách.
+
+TileServer GL tạo URL theo địa chỉ mà máy khách gọi. Khi dùng reverse proxy, cấu hình proxy ghi đè các header chuyển tiếp bằng giá trị tin cậy. Có thể đặt `TILESERVER_GL_ALLOWED_HOSTS` trong `.env` theo [.env.example](.env.example) để [giới hạn tên máy dùng khi tạo URL tuyệt đối](https://github.com/maptiler/tileserver-gl/blob/v5.8.0/README.md). Tùy chọn này không kiểm soát quyền truy cập. Với dịch vụ công khai, dùng HTTPS, xác thực và giới hạn truy cập trực tiếp vào cổng Docker.
 
 ## 7. Vận hành và xử lý lỗi
 
@@ -111,10 +121,10 @@ Mở liên kết ở mục 3 trên máy cá nhân. Gói này cho phép đọc c�
 
 ## 8. Đường dẫn ảnh cho ứng dụng
 
-Khi tích hợp với Leaflet, thay {z}, {x}, {y} theo [quy ước ảnh PNG của TileServer GL](https://tileserver.readthedocs.io/en/latest/endpoints.html). Đường dẫn dưới áp dụng khi trình duyệt và máy chủ ở cùng máy hoặc đã nối SSH.
+Trong mẫu [đường dẫn ảnh PNG của TileServer GL](https://tileserver.readthedocs.io/en/latest/endpoints.html), thay địa chỉ và cổng bằng thông tin máy chủ thực tế. Leaflet tự điền `{z}`, `{x}`, `{y}`. Nếu giao diện dùng HTTPS, phục vụ bản đồ qua HTTPS, ưu tiên cùng tên miền.
 
 ```
-http://127.0.0.1:8790/styles/vietnam/{z}/{x}/{y}.png
+http://192.168.1.50:8790/styles/vietnam/{z}/{x}/{y}.png
 ```
 
 Giữ ghi nguồn © OpenGIS.VN — maps.opengis.vn và © OpenStreetMap contributors (ODbL). Giữ nguyên nhãn và đường viền các quần đảo. Đối chiếu bản đồ tham khảo với nguồn được đơn vị phê duyệt trước khi sử dụng chính thức.
